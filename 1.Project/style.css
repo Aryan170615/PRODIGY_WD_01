@@ -1,0 +1,206 @@
+/* style.css - full file to replace your existing CSS */
+
+/* Box model + basics */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height: 1.4;
+  color: #111;
+  background: #fff;
+  scroll-behavior: smooth;
+  overflow-x: hidden; /* Prevent horizontal scroll that can clip header */
+}
+
+/* Prevent sections being hidden under fixed navbar */
+html { scroll-padding-top: 84px; }
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 40px;            /* space from page edges so links don't touch the edge */
+  background-color: #151421;  /* visible background from the start */
+  color: #fff;
+  z-index: 1200;
+  transition: background-color .28s ease, box-shadow .28s ease, padding .2s ease;
+}
+
+/* Navbar when scrolled (slightly different tone) */
+.navbar.scrolled {
+  background-color: rgba(11, 20, 44, 0.98);
+  box-shadow: 0 6px 22px rgba(4, 8, 20, 0.35);
+}
+
+/* Logo (left) */
+.logo {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #fff;
+  flex: 0 0 auto;
+}
+
+/* Nav links container (right) - flexbox */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;         /* generous spacing so items don't collide */
+  margin: 0;
+  padding: 0;
+  margin-left: auto; /* push links to the right of the navbar */
+  white-space: nowrap;/* avoid links wrapping onto new lines */
+}
+
+/* Individual link */
+.nav-links li { margin: 0; padding: 0; }
+.nav-links a {
+  display: inline-block;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color .18s ease, color .18s ease, transform .12s ease;
+  font-size: 16px;
+}
+
+/* Hover / focus styles */
+.nav-links a:hover,
+.nav-links a:focus {
+  background-color: #ffffff;
+  color: #0b1730;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Mobile menu toggle (hamburger) */
+.menu-toggle {
+  display: none; /* shown in responsive breakpoint */
+  font-size: 22px;
+  color: #fff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  margin-left: 12px;
+}
+
+/* ---------- PAGE SECTIONS (kept from your previous layout, improved spacing) ---------- */
+.section {
+  padding: 110px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+/* Hero */
+.home {
+  min-height: calc(100vh - 72px);
+  padding-top: 120px;
+  background: linear-gradient(120deg,#3f51b5,#2196f3);
+  color: #fff;
+  text-align: left;
+}
+.home-content { max-width: 560px; }
+.home h1, .home h2 { margin: 0 0 16px 0; }
+
+/* About */
+.about { background: #f4f5f8; color: #111; }
+
+/* Services */
+.services { background: #ffffff; }
+
+/* Cards */
+.service-cards { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+.card { width: 320px; background:#f9f9fb; border-radius:10px; padding:18px; box-shadow: 0 6px 18px rgba(6,10,30,0.06); text-align:center; }
+.card img { width:100%; height:180px; object-fit:cover; border-radius:8px; }
+
+/* Contact */
+.contact {
+  background: linear-gradient(180deg, #3f51b5 0%, #375bb0 100%);
+  color: #fff;
+  min-height: 420px;      /* ensure it's visible and large enough */
+  padding-bottom: 120px;  /* extra bottom space so last elements are not hidden */
+  flex-direction: column;
+}
+
+/* Contact form controls */
+.contact-form {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+  max-width:420px;
+}
+.contact-form input,
+.contact-form textarea {
+  padding:12px;
+  border-radius:8px;
+  border: none;
+  font-size:14px;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: #333; }
+.contact-form button {
+  background: #fff;
+  color: #2f4aa3;
+  font-weight:700;
+  padding:12px;
+  border-radius:8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Footer */
+footer { background:#0b1222; color:#fff; text-align:center; padding:18px 16px; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+  /* Slightly reduce spacing so long menus fit */
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size:15px; padding:7px 10px; }
+  .navbar { padding: 0 28px; }
+}
+
+@media (max-width: 900px) {
+  /* Show hamburger, hide inline nav */
+  .menu-toggle { display:block; }
+  .nav-links { display: none; }           /* hidden by default on mobile */
+  .nav-links.mobile-active {               /* toggled class from JS (use .active or .mobile-active) */
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    right: 16px;
+    background: #151421;
+    min-width: 210px;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(3,9,30,0.45);
+    gap: 8px;
+    z-index: 1300;
+    white-space: nowrap;
+  }
+  .nav-links.mobile-active a { display:block; padding:10px 12px; font-size:15px; }
+  .navbar { padding: 0 18px; }
+  .section { padding: 90px 18px; }
+  .home { padding-top: 100px; text-align: center; }
+  .home-content { margin: 0 auto; }
+}
+
+/* Small devices: shrink nav font if really narrow */
+@media (max-width: 420px) {
+  .nav-links.mobile-active { right: 8px; min-width: 180px; }
+  .nav-links a { font-size: 14px; padding: 8px 10px; }
+  .logo { font-size: 1.25rem; }
+}
